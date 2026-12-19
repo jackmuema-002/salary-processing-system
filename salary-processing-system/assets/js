@@ -1,0 +1,23 @@
+
+function showEmployeeForm() {
+    document.getElementById("employeeForm").style.display = "block";
+}
+
+function hideEmployeeForm() {
+    document.getElementById("employeeForm").style.display = "none";
+}
+
+function searchEmployees() {
+    let input = document.getElementById("employeeSearch");
+    let filter = input.value.toLowerCase();
+
+    let table = document.getElementById("employeeTable");
+    let rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+        let text = rows[i].textContent.toLowerCase();
+
+        rows[i].style.display =
+            text.includes(filter) ? "" : "none";
+    }
+}
